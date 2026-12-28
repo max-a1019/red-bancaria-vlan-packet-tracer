@@ -1,8 +1,20 @@
 # Red bancaria segmentada con VLAN — Cisco Packet Tracer
 
-Proyecto de red para **Banco Seguridad Financiera**: segmentación lógica por departamentos y seguridad básica de puertos, construido en Cisco Packet Tracer como proyecto del curso Conceptos Básicos de Redes (Cisco Networking Academy).
+Laboratorio de red para **Banco Seguridad Financiera**, construido en Cisco Packet Tracer como proyecto del curso Conceptos Básicos de Redes (Cisco Networking Academy).
 
-**Autor:** Max Angel Balan Carranco — estudiante de Ingeniería en Telemática (UNADM)
+## Objetivo
+
+Segmentar la red por departamentos con VLAN, permitir la comunicación entre ellos mediante router-on-a-stick y aplicar medidas básicas de seguridad en puertos y Wi-Fi.
+
+**Autor:** max-a1019 — estudiante de Ingeniería en Telemática (UNADM)
+
+## Tecnologías y conceptos
+
+- VLAN y enlaces troncales
+- Router-on-a-stick
+- Port Security
+- Wi-Fi WPA2 Personal con AES
+- Direccionamiento IPv4 por departamento
 
 ## Topología
 
@@ -15,37 +27,35 @@ Proyecto de red para **Banco Seguridad Financiera**: segmentación lógica por d
 
 | VLAN | Nombre | Departamento | Red | Gateway |
 |---|---|---|---|---|
-| 10 | GERENCIA | Gerencia | 192.168.10.0/24 | 192.168.10.1 |
-| 20 | CAJAS | Cajas | 192.168.20.0/24 | 192.168.20.1 |
-| 30 | ATENCION | Atención al Cliente | 192.168.30.0/24 | 192.168.30.1 |
+| 10 | Administracion | Administración | 172.16.10.0/24 | 172.16.10.1 |
+| 20 | Ventas | Ventas | 172.16.20.0/24 | 172.16.20.1 |
+| 30 | Seguridad | Seguridad | 172.16.30.0/24 | 172.16.30.1 |
 
-Equipos finales con IP estática `.11`–`.14` en cada VLAN; laptop inalámbrica en 192.168.10.50.
+## Seguridad aplicada
 
-## Seguridad implementada
+- **Port Security** en los puertos de acceso de SW1 y SW2: máximo 1 MAC por puerto, MAC sticky y violación en modo shutdown.
+- **Contraseñas de consola y de enable secret** configuradas en R1, SW1 y SW2 (no se publican en este repositorio).
+- **Wi-Fi** con WPA2 Personal AES.
 
-**Port Security** en todos los puertos de computadoras:
-
-```
-switchport port-security
-switchport port-security maximum 1
-switchport port-security mac-address sticky
-switchport port-security violation shutdown
-```
-
-Se realizó una prueba controlada de violación: el puerto Fa0/1 pasó a `Secure-shutdown` con contador de violación en 1, y se recuperó con `shutdown` / `no shutdown`, verificando `Secure-up` y contador en 0.
-
-## Verificación
-
-- `show vlan brief` — VLAN 10, 20 y 30 activas en SW1 y SW2
-- `show port-security` — máximo 1 MAC, acción Shutdown
-- Ping a cada gateway (192.168.10.1 / .20.1 / .30.1): 4 enviados, 4 recibidos, 0% de pérdida
-- Laptop inalámbrica conectada a `BANCO-SF` con ping correcto a las tres redes
+> Nota: este es un laboratorio académico. No incluyas contraseñas reales ni datos personales o de una organización real en archivos públicos.
 
 ## Archivos
 
-- `red-bancaria-vlan.pkt` — topología en Cisco Packet Tracer
-- `informe-red-bancaria.pdf` — informe técnico completo
+| Archivo | Descripción |
+|---|---|
+| `red_bancaria_vlan.pkt` | Topología completa en Packet Tracer |
+| `topologia.png` | Captura de la topología |
+| `docs/plan-de-direccionamiento.md` | Plan de direccionamiento IP por host |
+| `docs/comandos-configuracion.md` | Comandos de configuración usados |
 
 ## Cómo abrirlo
 
-Descarga `red-bancaria-vlan.pkt` y ábrelo con Cisco Packet Tracer. La contraseña WiFi del laboratorio no se publica en este repositorio.
+1. Descarga `red_bancaria_vlan.pkt`.
+2. Ábrelo con Cisco Packet Tracer (versión 9.0 o compatible).
+3. Prueba la conectividad con ping entre hosts de distintas VLAN.
+
+## Resultados de verificación
+
+- Ping entre VLAN (Administración ↔ Ventas, Administración ↔ Seguridad): exitoso.
+- Port Security activo en puertos de acceso de SW1 y SW2.
+- Laptop inalámbrica conectada a la red `BANCO-SF`.
