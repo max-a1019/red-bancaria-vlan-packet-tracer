@@ -43,14 +43,12 @@ Segmentar la red por departamentos con VLAN, permitir la comunicación entre ell
 
 | Archivo | Descripción |
 |---|---|
-| `red_bancaria_vlan.pkt` | Topología completa en Packet Tracer |
-| `topologia.png` | Captura de la topología |
-| `docs/plan-de-direccionamiento.md` | Plan de direccionamiento IP por host |
-| `docs/comandos-configuracion.md` | Comandos de configuración usados |
+| `red-bancaria-vlan.pkt` | Topología completa en Packet Tracer |
+| `informe-red-bancaria-vlan.pdf` | Informe del laboratorio |
 
 ## Cómo abrirlo
 
-1. Descarga `red_bancaria_vlan.pkt`.
+1. Descarga `red-bancaria-vlan.pkt`.
 2. Ábrelo con Cisco Packet Tracer (versión 9.0 o compatible).
 3. Prueba la conectividad con ping entre hosts de distintas VLAN.
 
